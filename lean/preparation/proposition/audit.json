@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Bound one permits length four. The guard excludes bound zero.",
+      "clause": "finite",
+      "conclusion": "A natural ceiling bounds all finite lengths simultaneously at this parameter. A bound for each positive parameter does not follow from thirteen computations.",
+      "definitions": "A natural ceiling bounds all finite lengths simultaneously at this parameter.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "Each positive bound admits its own common ceiling for every legal list.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Finiteness question, line 4. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bound one permits length four. The guard excludes bound zero.",
+      "clause": "all",
+      "conclusion": "The outer natural variable ranges over all and only positive bounds. A bound for each positive parameter does not follow from thirteen computations.",
+      "definitions": "The outer natural variable ranges over all and only positive bounds.",
+      "dependencies": "Natural primality and finite list operations suffice to state the clause. All indexed accesses are within the length guards.",
+      "hypotheses": "All selected entries must be prime and strictly increasing from two and three. Both gap change inequalities apply to every triple.",
+      "nonvacuity": "Two and three form an admissible pair at every allowed bound. Appending five and seven changes the gaps by one and zero.",
+      "quantifiers": "Each positive bound admits its own common ceiling for every legal list.",
+      "scope_and_credit": "Revision thirty five of the cited sequence supplies this claim at Finiteness question, line 4. The recursive rule confirms both signs of the difference bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cb7feeb9f3e27fc6621544b69087617ac9e975af845245732bcfda6ebfabf68",
+  "repository": "lean4human/L4H-20261217-060546-BB32-FinitenessOfPrimeChainsWithBoundedSecondDifferences",
+  "reviewer_operation": "site-review-0ApJPMQ8kgcMI0UcS39rkoYy6EjfG5SO3i3KKci_QSI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second sentence of line four asks about finiteness for each bound. The Lean existential depends on the bound and precedes the list quantifier. Prefix closure and finite branching also give the equivalent infinite path interpretation. The chain predicate guards each access and permits skipping primes. Both signs are enforced. The bilingual statements, source and titles agree with the checked manuscript.",
+  "source_digest": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
+  "target_id": "proposition"
+}

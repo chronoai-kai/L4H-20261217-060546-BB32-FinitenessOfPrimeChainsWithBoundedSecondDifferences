@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "remains finite",
+      "id": "finite",
+      "lean_fragment": "∃ L : ℕ, ∀ xs, chain181437 b xs → xs.length ≤ L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all n",
+      "id": "all",
+      "lean_fragment": "∀ b : ℕ, 0 < b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f1f796476cc46a4323e43799c7a48c0d550f984",
+  "reading": {
+    "en": {
+      "contribution": "Decide whether every positive bound forces a finite maximum length with the prescribed start.",
+      "credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+      "motivation": "The finite table leaves open what happens for an arbitrary fixed bound.",
+      "statement": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?",
+      "title": "Finiteness of prime chains with bounded second differences"
+    },
+    "zh": {
+      "contribution": "判定在指定起始项下每个正差分界是否都给出有限的最大长度。",
+      "credit": "Esteban Crespi de Valldaura 所撰的整数数列在线百科全书 A181437 第三十五版。起始素数和相邻间距变化的限制取自条目及其搜索规则。",
+      "motivation": "有限数表没有给出任意固定差分界下的结论。",
+      "statement": "是否对每个整数 $b\\ge1$ 都存在整数 $L\\ge0$，使所有合法序列的长度都不超过 $L$？",
+      "title": "二阶差分有界的素数列长度是否有限"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-060546-BB32-FinitenessOfPrimeChainsWithBoundedSecondDifferences",
+  "review_scope": {
+    "boundary_cases": "The first two entries are mandatory. The first table entry has bound one. The length ceiling may depend on the bound but must be uniform over all lists.",
+    "correspondence": {
+      "conclusion": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?",
+      "correspondence": "The offset is one. The set of possible lengths contains two. Boundedness is equivalent to having a finite maximum by discreteness, and failure means a single positive bound admits arbitrarily long lists.",
+      "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+      "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+      "reviewer": "site-review-0ApJPMQ8kgcMI0UcS39rkoYy6EjfG5SO3i3KKci_QSI",
+      "scope": "Finiteness question, line 4",
+      "source_statement": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?"
+    },
+    "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+    "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+    "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+    "preparer": "site-publication-2f1f796476cc46a4323e43799c7a48c0d550f984",
+    "reviewer": "site-review-0ApJPMQ8kgcMI0UcS39rkoYy6EjfG5SO3i3KKci_QSI",
+    "source_sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
+    "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esteban Crespi de Valldaura"
+    ],
+    "locator": "Finiteness question, line 4",
+    "path": "README.md",
+    "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+    "revision": "2f1f796476cc46a4323e43799c7a48c0d550f984",
+    "sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3"
+  },
+  "source_digest": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
+  "sources": {
+    "README.md": {
+      "sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.Data.List.Basic\n\ndef chain181437 (b : ℕ) (xs : List ℕ) : Prop :=\n  (∃ tail, xs = 2 :: 3 :: tail) ∧\n  (∀ p ∈ xs, Nat.Prime p) ∧\n  (∀ i : ℕ, i+1 < xs.length → xs.getD i 0 < xs.getD (i+1) 0) ∧\n  ∀ i : ℕ, i+2 < xs.length →\n    xs.getD (i+2) 0 + xs.getD i 0 ≤ 2 * xs.getD (i+1) 0 + b ∧\n    2 * xs.getD (i+1) 0 ≤ xs.getD (i+2) 0 + xs.getD i 0 + b\n\ndef length181437 (b t : ℕ) : Prop :=\n  ∃ xs, chain181437 b xs ∧ xs.length = t\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℕ, 0 < b → ∃ L : ℕ, ∀ xs, chain181437 b xs → xs.length ≤ L\n",
+    "state": "preparing",
+    "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc"
+  },
+  "target_id": "proposition"
+}
