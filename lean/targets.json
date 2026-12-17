@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-060546-BB32-FinitenessOfPrimeChainsWithBoundedSecondDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc",
+      "source": {
+        "revision": "2f1f796476cc46a4323e43799c7a48c0d550f984",
+        "path": "README.md",
+        "sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Finiteness question, line 4",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?",
+          "title": "Finiteness of prime chains with bounded second differences",
+          "value": "Decide whether every positive bound forces a finite maximum length with the prescribed start."
+        },
+        "zh": {
+          "statement": "是否对每个整数 $b\\ge1$ 都存在整数 $L\\ge0$，使所有合法序列的长度都不超过 $L$？",
+          "title": "二阶差分有界的素数列长度是否有限",
+          "value": "判定在指定起始项下每个正差分界是否都给出有限的最大长度。"
+        }
+      }
+    }
+  }
 }
