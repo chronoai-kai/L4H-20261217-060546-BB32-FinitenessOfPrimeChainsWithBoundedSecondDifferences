@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc",
-      "source": {
-        "revision": "2f1f796476cc46a4323e43799c7a48c0d550f984",
-        "path": "README.md",
-        "sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
-        "authors": [
-          "Esteban Crespi de Valldaura"
-        ],
-        "locator": "Finiteness question, line 4",
-        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?",
@@ -35,7 +23,43 @@
           "title": "二阶差分有界的素数列长度是否有限",
           "value": "判定在指定起始项下每个正差分界是否都给出有限的最大长度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first two entries are mandatory. The first table entry has bound one. The length ceiling may depend on the bound but must be uniform over all lists.",
+        "correspondence": {
+          "conclusion": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?",
+          "correspondence": "The offset is one. The set of possible lengths contains two. Boundedness is equivalent to having a finite maximum by discreteness, and failure means a single positive bound admits arbitrarily long lists.",
+          "definitions": "The two sum comparisons bound both signs of the second difference without truncated subtraction. Only consecutive positions in the selected list are tested. A list attaining a length supplies its witness.",
+          "hypotheses": "For a positive integer $b$, call a finite list $p_0,\\ldots,p_{t-1}$ admissible if it consists of strictly increasing primes, begins with $2,3$ and satisfies $|p_{i+2}+p_i-2p_{i+1}|\\le b$ for every $0\\le i<t-2$. Primes may be skipped. Length counts both starting terms.",
+          "reviewer": "site-review-0ApJPMQ8kgcMI0UcS39rkoYy6EjfG5SO3i3KKci_QSI",
+          "scope": "Finiteness question, line 4",
+          "source_statement": "For every integer $b\\ge1$, is there an integer $L\\ge0$ such that every admissible list has length at most $L$?"
+        },
+        "dependencies": "Primality, finite lists and natural number inequalities. Each list access by index has a strict length guard.",
+        "domains": "Finite lists of natural primes with a fixed pair of initial values. Indices and the gap change bound are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8abdca46067cb1ea3bfe90e21a4f3624cc8f5d647ab716f2c3e64abd9624cbfb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cb7feeb9f3e27fc6621544b69087617ac9e975af845245732bcfda6ebfabf68"
+        },
+        "nonvacuity": "The two starting primes form a legal list for every positive bound. The list of two, three, five and seven also works for every such bound.",
+        "preparer": "site-publication-2f1f796476cc46a4323e43799c7a48c0d550f984",
+        "reviewer": "site-review-0ApJPMQ8kgcMI0UcS39rkoYy6EjfG5SO3i3KKci_QSI",
+        "source_sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3",
+        "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc"
+      },
+      "source": {
+        "authors": [
+          "Esteban Crespi de Valldaura"
+        ],
+        "locator": "Finiteness question, line 4",
+        "path": "README.md",
+        "prior_credit": "Esteban Crespi de Valldaura, OEIS A181437, revision thirty five. The starting primes and the bound on successive gap changes follow the entry and its search rule.",
+        "revision": "2f1f796476cc46a4323e43799c7a48c0d550f984",
+        "sha256": "70862c975fd0316b6e6e703b85348cac74c8accc876c9e4dd5ac12e6c6b82cd3"
+      },
+      "state": "ready",
+      "target_digest": "8101b76b6778d1a7fccaa1dff79a298f01cebfee599de28493081671c94c91dc"
     }
   }
 }
